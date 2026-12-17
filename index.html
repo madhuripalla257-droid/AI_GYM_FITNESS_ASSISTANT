@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNLOX — AI Gym &amp; Fitness Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-header">
+        <a href="#/overview" class="brand-logo" data-route="overview">
+          <span class="brand-badge">%</span>
+          <div>
+            <span class="brand-name">UNLOX</span>
+            <span class="brand-sub">AI Fitness Ecosystem</span>
+          </div>
+        </a>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="nav-group-label">Ecosystem</div>
+      <nav class="nav-list">
+        <a href="#/overview" class="nav-item active" data-route="overview">
+          <span class="nav-dot"></span>
+          <span>Project Overview</span>
+        </a>
+        <a href="#/tech-stack" class="nav-item" data-route="tech-stack">
+          <span class="nav-dot"></span>
+          <span>Tech Stack &amp; Deliverables</span>
+        </a>
+        <a href="#/admin" class="nav-item" data-route="admin">
+          <span class="nav-dot"></span>
+          <span>Admin &amp; Analytics</span>
+        </a>
+      </nav>
+
+      <div class="nav-group-label">Core AI Modules (1–7)</div>
+      <nav class="nav-list">
+        <a href="#/trainer" class="nav-item" data-route="trainer">
+          <span class="nav-num">01</span>
+          <span>AI Gym Trainer</span>
+        </a>
+        <a href="#/dietician" class="nav-item" data-route="dietician">
+          <span class="nav-num">02</span>
+          <span>AI Dietician &amp; Coach</span>
+        </a>
+        <a href="#/smart-gym" class="nav-item" data-route="smart-gym">
+          <span class="nav-num">03</span>
+          <span>Smart Gym (AI + IoT)</span>
+        </a>
+        <a href="#/habits" class="nav-item" data-route="habits">
+          <span class="nav-num">04</span>
+          <span>Habit Tracker AI</span>
+        </a>
+        <a href="#/buddy" class="nav-item" data-route="buddy">
+          <span class="nav-num">05</span>
+          <span>Virtual Gym Buddy</span>
+        </a>
+        <a href="#/pose-analyzer" class="nav-item" data-route="pose-analyzer">
+          <span class="nav-num">06</span>
+          <span>Pose-to-Performance</span>
+        </a>
+        <a href="#/recommender" class="nav-item" data-route="recommender">
+          <span class="nav-num">07</span>
+          <span>Gym Recommender</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer-card">
+        <div class="status-pill"><span class="pulse-dot"></span> All 7 AI Engines Ready</div>
+        <p class="muted-xs">Local URL routing active. Switch tabs or bookmark any <code>#/route</code>.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open navigation">&#9776;</button>
+          <div class="url-bar" title="Current Route URL">
+            <span class="url-lock">LOCAL</span>
+            <span id="currentRouteUrl">index.html#/overview</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="chip chip-accent" id="globalPerfChip">Performance Score: 91/100</span>
+          <button class="btn btn-ghost btn-sm" id="themeToggleBtn" type="button">Light Mode</button>
+        </div>
+      </header>
+
+      <main class="content-container" id="viewContainer">
+        <!-- VIEW 0: OVERVIEW -->
+        <section class="view active" id="view-overview" data-view="overview">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="eyebrow">UNLOX · Unified Personal Fitness Intelligence</span>
+              <h1>AI Gym &amp; Fitness Assistant</h1>
+              <p id="overviewSummary"></p>
+              <div class="hero-actions">
+                <a href="#/trainer" class="btn btn-primary">Launch AI Gym Trainer</a>
+                <a href="#/dietician" class="btn btn-secondary">Open Diet &amp; Calorie Coach</a>
+                <a href="#/tech-stack" class="btn btn-ghost">Inspect Architecture</a>
+              </div>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Core AI Modules</span>
+                <strong class="metric-value">7</strong>
+                <span class="metric-sub">Vision · NLP · IoT · RecSys</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Weekly Pose Score</span>
+                <strong class="metric-value accent-text" id="heroScoreVal">91%</strong>
+                <span class="metric-sub">+6.2% vs last week</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Deliverables Ready</span>
+                <strong class="metric-value">5 / 5</strong>
+                <span class="metric-sub">System, Models, APIs, Docs, Admin</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Skip-Risk Status</span>
+                <strong class="metric-value warn-text" id="heroSkipRisk">Low (18%)</strong>
+                <span class="metric-sub">Behavioral AI Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="objective-banner">
+            <strong>Objective Recap:</strong>
+            <span id="objectiveRecapText"></span>
+          </div>
+
+          <div class="section-header">
+            <div>
+              <h2>Core AI Modules</h2>
+              <p class="muted">Select any module below to interact with its live AI simulation and controls.</p>
+            </div>
+          </div>
+          <div class="module-grid" id="overviewModuleGrid"></div>
+
+          <div class="section-header">
+            <div>
+              <h2>Project Deliverables Tracker</h2>
+              <p class="muted">All 5 milestone deliverables mapped to live views in this application.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="deliverables-list" id="overviewDeliverables"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 1: AI GYM TRAINER -->
+        <section class="view" id="view-trainer" data-view="trainer">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Module 01 · Computer Vision (MediaPipe / OpenPose)</span>
+              <h1>AI Gym Trainer — Workout Detection &amp; Feedback</h1>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm" id="toggleWebcamBtn" type="button">Enable Live Webcam</button>
+              <button class="btn btn-primary btn-sm" id="simRepBtn" type="button">Simulate Rep (+1)</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>Real-Time Posture &amp; Skeleton Canvas</h3>
+                <span class="chip chip-accent" id="trainerStatusChip">Pose Tracking: Simulated</span>
+              </div>
+              <div class="pose-stage">
+                <video id="webcamVideo" class="webcam-feed hidden" autoplay playsinline muted></video>
+                <canvas id="poseCanvas" width="560" height="340"></canvas>
+              </div>
+              <div class="control-strip">
+                <label class="field-inline">
+                  <span>Exercise:</span>
+                  <select id="exerciseSelect">
+                    <option value="squat">Barbell Back Squat</option>
+                    <option value="pushup">Strict Push-Up</option>
+                    <option value="deadlift">Conventional Deadlift</option>
+                    <option value="plank">Forearm Isometric Plank</option>
+                  </select>
+                </label>
+                <label class="field-inline">
+                  <span>Auto-Reps:</span>
+                  <input type="checkbox" id="autoRepToggle" checked />
+                </label>
+                <button class="btn btn-ghost btn-sm" id="resetRepsBtn" type="button">Reset Set</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Biomechanical Telemetry &amp; Form Feedback</h3>
+                <span class="chip" id="exerciseTargetChip">Quadriceps, Glutes, Core</span>
+              </div>
+              <div class="kpi-trio">
+                <div class="kpi-mini">
+                  <span>Reps Completed</span>
+                  <strong id="repCountVal">0</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Form Accuracy</span>
+                  <strong id="formAccuracyVal" class="accent-text">94%</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Knee / Torso Angle</span>
+                  <strong id="jointAngleVal">91° / 49°</strong>
+                </div>
+              </div>
+
+              <div class="feedback-box" id="trainerFeedbackBox">
+                <strong>AI Form Verdict:</strong> Optimal depth and neutral spine detected. Keep driving through midfoot.
+              </div>
+
+              <h4>Personalized Coaching Cues</h4>
+              <ul class="cue-list" id="exerciseCueList"></ul>
+
+              <div class="divider"></div>
+              <h4>AI Personalized Plan Generator</h4>
+              <div class="inline-form">
+                <select id="planGoalSelect">
+                  <option value="strength">Strength &amp; Hypertrophy (4x/wk)</option>
+                  <option value="fatloss">Metabolic Conditioning (5x/wk)</option>
+                  <option value="mobility">Posture &amp; Mobility (3x/wk)</option>
+                </select>
+                <button class="btn btn-primary btn-sm" id="generatePlanBtn" type="button">Generate Plan</button>
+              </div>
+              <div class="plan-output" id="trainerPlanOutput"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: AI DIETICIAN & CALORIE COACH -->
+        <section class="view" id="view-dietician" data-view="dietician">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Module 02 · NLP Nutrition &amp; Macro Engine</span>
+              <h1>AI Dietician &amp; Calorie Coach</h1>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <h3>BMI, Calorie &amp; Macro Calculator</h3>
+              <form id="dietProfileForm" class="form-grid">
+                <label>
+                  <span>Height (cm)</span>
+                  <input type="number" id="heightInput" value="175" min="120" max="230" />
+                </label>
+                <label>
+                  <span>Weight (kg)</span>
+                  <input type="number" id="weightInput" value="74" min="35" max="200" />
+                </label>
+                <label>
+                  <span>Goal</span>
+                  <select id="dietGoalInput">
+                    <option value="cut">Fat Loss (-400 kcal)</option>
+                    <option value="maintain" selected>Lean Maintenance</option>
+                    <option value="bulk">Muscle Gain (+350 kcal)</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Dietary Preference</span>
+                  <select id="dietPrefInput">
+                    <option value="balanced">High-Protein Balanced</option>
+                    <option value="veg">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="keto">Low-Carb / Keto</option>
+                  </select>
+                </label>
+                <button class="btn btn-primary full-span" type="submit">Compute BMI &amp; Generate Meal Plan</button>
+              </form>
+
+              <div class="kpi-trio" style="margin-top: 16px;">
+                <div class="kpi-mini">
+                  <span>BMI Index</span>
+                  <strong id="bmiResult">24.2</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Daily Target</span>
+                  <strong id="calorieTargetResult" class="accent-text">2,350 kcal</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Macros (P/C/F)</span>
+                  <strong id="macroSplitResult">165g / 250g / 72g</strong>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div class="card-head">
+                <h4>Auto-Generated Grocery List</h4>
+                <span class="muted-xs" id="groceryCountLabel">0 / 6 checked</span>
+              </div>
+              <ul class="checklist" id="groceryChecklist"></ul>
+            </div>
+
+            <div class="card chat-card">
+              <div class="card-head">
+                <h3>NLP Dietician Chatbot &amp; Intake Log</h3>
+                <span class="chip chip-accent">Nutrition NLP Active</span>
+              </div>
+              <div class="intake-bar-wrap">
+                <div class="intake-labels">
+                  <span>Logged Today: <strong id="loggedCaloriesText">1,420</strong> / <span id="targetCaloriesMirror">2,350</span> kcal</span>
+                  <button class="btn btn-ghost btn-sm" id="addSnackBtn" type="button">+ Log Protein Shake (240 kcal)</button>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="calorieProgressBar" style="width: 60%;"></div>
+                </div>
+              </div>
+
+              <div class="chat-log" id="dietChatLog"></div>
+
+              <div class="quick-prompts">
+                <button class="chip-btn" data-diet-prompt="Suggest a high-protein breakfast">High-protein breakfast</button>
+                <button class="chip-btn" data-diet-prompt="What should I eat post-workout?">Post-workout meal</button>
+                <button class="chip-btn" data-diet-prompt="Give me a grocery budget tip">Grocery swaps</button>
+              </div>
+
+              <form id="dietChatForm" class="chat-input-row">
+                <input type="text" id="dietChatInput" placeholder="Ask about calories, macros, or meal swaps..." required />
+                <button class="btn btn-primary" type="submit">Ask AI</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SMART GYM ASSISTANT (AI + IoT) -->
+        <section class="view" id="view-smart-gym" data-view="smart-gym">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Module 03 · AI + IoT Equipment Integration (MQTT / Node-RED)</span>
+              <h1>Smart Gym Assistant</h1>
+            </div>
+            <button class="btn btn-primary btn-sm" id="pulseTelemetryBtn" type="button">Simulate Live MQTT Packet</button>
+          </div>
+
+          <div class="three-col-grid" id="iotDeviceCards"></div>
+
+          <div class="two-col-grid" style="margin-top: 20px;">
+            <div class="card">
+              <h3>Adaptive Resistance &amp; Rest Controller</h3>
+              <p class="muted">AI dynamically adjusts load and rest intervals based on heart rate and concentric velocity.</p>
+              <div class="slider-group">
+                <label>
+                  <span>Target Resistance: <strong id="resSliderVal">45 kg</strong></span>
+                  <input type="range" id="resistanceSlider" min="10" max="150" value="45" />
+                </label>
+                <label>
+                  <span>Current Heart Rate: <strong id="hrSliderVal">138 bpm</strong></span>
+                  <input type="range" id="hrSlider" min="80" max="185" value="138" />
+                </label>
+                <label class="field-inline">
+                  <input type="checkbox" id="autoResistToggle" checked />
+                  <span>Enable AI Auto-Resistance Safety Limiter</span>
+                </label>
+              </div>
+              <div class="feedback-box" id="iotRecommendationBox"></div>
+
+              <div class="rest-timer-box">
+                <div>
+                  <span class="muted-xs">Recommended Rest Timer</span>
+                  <strong class="timer-readout" id="restTimerDisplay">01:15</strong>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-sm" id="startRestTimerBtn" type="button">Start Rest</button>
+                  <button class="btn btn-ghost btn-sm" id="resetRestTimerBtn" type="button">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Live IoT Power &amp; Heart-Rate Stream</h3>
+              <canvas id="iotChartCanvas" width="520" height="260"></canvas>
+              <div class="mqtt-log" id="mqttPacketLog"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: AI FITNESS HABIT TRACKER -->
+        <section class="view" id="view-habits" data-view="habits">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Module 04 · Behavioral AI &amp; Dynamic Scheduling</span>
+              <h1>AI Fitness Habit Tracker</h1>
+            </div>
+            <button class="btn btn-primary btn-sm" id="autoAdjustScheduleBtn" type="button">AI Optimize Weekly Schedule</button>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <h3>Workout Skip-Risk Predictor</h3>
+              <p class="muted">Adjust your daily readiness signals to see behavioral skip probability and AI nudges.</p>
+              <div class="slider-group">
+                <label>
+                  <span>Sleep Last Night: <strong id="sleepVal">7.0 hrs</strong></span>
+                  <input type="range" id="sleepSlider" min="3" max="10" step="0.5" value="7" />
+                </label>
+                <label>
+                  <span>Work / Stress Load: <strong id="stressVal">4 / 10</strong></span>
+                  <input type="range" id="stressSlider" min="1" max="10" value="4" />
+                </label>
+                <label>
+                  <span>Active Streak: <strong id="streakVal">9 days</strong></span>
+                  <input type="range" id="streakSlider" min="0" max="30" value="9" />
+                </label>
+              </div>
+              <div class="risk-meter-card">
+                <div>
+                  <span class="muted-xs">Predicted Skip Probability</span>
+                  <div class="risk-big" id="skipRiskPct">18%</div>
+                </div>
+                <span class="chip chip-accent" id="skipRiskBadge">Low Risk</span>
+              </div>
+              <div class="feedback-box" id="habitNudgeBox"></div>
+            </div>
+
+            <div class="card">
+              <h3>Adaptive 7-Day Workout Schedule</h3>
+              <p class="muted">Click any day to toggle completion or let Behavioral AI rebalance intensity.</p>
+              <div class="schedule-list" id="weeklyScheduleList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: VIRTUAL GYM BUDDY -->
+        <section class="view" id="view-buddy" data-view="buddy">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Module 05 · Sentiment Analysis &amp; Conversational AI</span>
+              <h1>Virtual Gym Buddy — AI Chat Companion</h1>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card chat-card">
+              <div class="card-head">
+                <h3>Conversational Companion</h3>
+                <span class="chip" id="detectedSentimentChip">Sentiment: Motivated (92%)</span>
+              </div>
+              <div class="chat-log" id="buddyChatLog"></div>
+              <div class="quick-prompts">
+                <button class="chip-btn" data-buddy-prompt="I feel super tired and might skip today">Feeling tired</button>
+                <button class="chip-btn" data-buddy-prompt="Just hit a new bench press PR!">Hit a new PR!</button>
+                <button class="chip-btn" data-buddy-prompt="I'm stressed from work, give me a 15 min routine">Stressed from work</button>
+              </div>
+              <form id="buddyChatForm" class="chat-input-row">
+                <input type="text" id="buddyChatInput" placeholder="Tell your AI Gym Buddy how you feel..." required />
+                <button class="btn btn-primary" type="submit">Send</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Emotional State &amp; Motivation Tracker</h3>
+              <p class="muted">Sentiment scores extracted from your conversations guide tone, pacing, and recovery prompts.</p>
+              <div class="kpi-trio">
+                <div class="kpi-mini">
+                  <span>Current Mood</span>
+                  <strong id="buddyMoodLabel" class="accent-text">Motivated</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Confidence</span>
+                  <strong id="buddyConfidenceVal">92%</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Nudge Tone</span>
+                  <strong id="buddyToneVal">High-Energy</strong>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <h4>Recent Sentiment History</h4>
+              <div class="sentiment-history" id="sentimentHistoryList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: POSE-TO-PERFORMANCE ANALYZER -->
+        <section class="view" id="view-pose-analyzer" data-view="pose-analyzer">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Module 06 · Motion Efficiency &amp; Weekly Progress Reports</span>
+              <h1>Pose-to-Performance Analyzer</h1>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="exportReportBtn" type="button">Download Weekly Report (.json)</button>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card center-card">
+              <h3>Overall Performance Score</h3>
+              <div class="score-gauge-wrap">
+                <svg viewBox="0 0 180 180" class="score-ring">
+                  <circle cx="90" cy="90" r="74" class="ring-bg"></circle>
+                  <circle cx="90" cy="90" r="74" class="ring-fg" id="perfGaugeCircle"></circle>
+                </svg>
+                <div class="score-center">
+                  <strong id="perfGaugeValue">91</strong>
+                  <span>/ 100</span>
+                </div>
+              </div>
+              <div class="kpi-trio">
+                <div class="kpi-mini">
+                  <span>Symmetry</span>
+                  <strong class="accent-text">94%</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Tempo Control</span>
+                  <strong>89%</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span>Range of Motion</span>
+                  <strong>91%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Weekly Progress Trend (Mon–Sun)</h3>
+              <p class="muted">Motion efficiency and Performance Score across your last 7 training sessions.</p>
+              <div id="weeklyChartSvgWrap" class="svg-chart-wrap"></div>
+              <div class="table-wrap">
+                <table class="data-table" id="weeklyProgressTable"></table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: GYM RECOMMENDER & PLANNER -->
+        <section class="view" id="view-recommender" data-view="recommender">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Module 07 · AI Recommendation &amp; Discovery Engine</span>
+              <h1>Gym Recommender &amp; Planner</h1>
+            </div>
+          </div>
+
+          <div class="card filter-bar">
+            <label class="field-inline">
+              <span>Goal:</span>
+              <select id="recGoalFilter">
+                <option value="All">All Goals</option>
+                <option value="Strength">Strength</option>
+                <option value="HIIT">HIIT</option>
+                <option value="Mobility">Mobility</option>
+                <option value="Fat Loss">Fat Loss</option>
+              </select>
+            </label>
+            <label class="field-inline">
+              <span>Category:</span>
+              <select id="recTypeFilter">
+                <option value="All">Gyms, Programs &amp; Challenges</option>
+                <option value="Gym">Nearby Gyms</option>
+                <option value="Program">Workout Programs</option>
+                <option value="Challenge">Fitness Challenges</option>
+              </select>
+            </label>
+            <span class="chip chip-accent" id="savedPlanCountChip">Saved to Planner: 0</span>
+          </div>
+
+          <div class="module-grid" id="recommenderGrid" style="margin-top: 16px;"></div>
+        </section>
+
+        <!-- VIEW 8: TECH STACK & DELIVERABLES -->
+        <section class="view" id="view-tech-stack" data-view="tech-stack">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">System Architecture &amp; Engineering Blueprint</span>
+              <h1>Technical Stack (Proposed) &amp; Deliverables</h1>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>8-Layer Technical Architecture</h3>
+            <div class="table-wrap">
+              <table class="data-table" id="techStackTable"></table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <h3>End-to-End AI Ecosystem Data Flow</h3>
+            <div class="arch-flow">
+              <div class="arch-node">
+                <span class="arch-tag">Layer 1</span>
+                <strong>Frontend Dashboard</strong>
+                <p>React.js / Next.js UI + Webcam &amp; Charts</p>
+              </div>
+              <div class="arch-arrow">&rarr;</div>
+              <div class="arch-node">
+                <span class="arch-tag">Layer 2</span>
+                <strong>Backend API Layer</strong>
+                <p>Python FastAPI / Flask + WebSockets</p>
+              </div>
+              <div class="arch-arrow">&rarr;</div>
+              <div class="arch-node">
+                <span class="arch-tag">Layer 3</span>
+                <strong>AI &amp; IoT Engines</strong>
+                <p>MediaPipe, PyTorch, LLMs, MQTT/Node-RED</p>
+              </div>
+              <div class="arch-arrow">&rarr;</div>
+              <div class="arch-node">
+                <span class="arch-tag">Layer 4</span>
+                <strong>Data &amp; Analytics</strong>
+                <p>MongoDB, PostgreSQL, S3/Firebase, Plotly/D3</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 9: ADMIN DASHBOARD & ANALYTICS -->
+        <section class="view" id="view-admin" data-view="admin">
+          <div class="view-title-row">
+            <div>
+              <span class="eyebrow">Deliverable 05 · Operations, Testing &amp; Model Telemetry</span>
+              <h1>Admin Dashboard &amp; System Analytics</h1>
+            </div>
+            <button class="btn btn-primary btn-sm" id="runDiagnosticsBtn" type="button">Run Module Diagnostics</button>
+          </div>
+
+          <div class="four-col-grid">
+            <div class="card stat-card">
+              <span class="muted-xs">Active Ecosystem Users</span>
+              <strong class="stat-big">1,284</strong>
+              <span class="accent-text">+14% this month</span>
+            </div>
+            <div class="card stat-card">
+              <span class="muted-xs">Pose Inference Latency</span>
+              <strong class="stat-big">24 ms</strong>
+              <span class="accent-text">MediaPipe / OpenCV Edge</span>
+            </div>
+            <div class="card stat-card">
+              <span class="muted-xs">IoT MQTT Uptime</span>
+              <strong class="stat-big">99.94%</strong>
+              <span class="accent-text">3 Smart Floor Nodes</span>
+            </div>
+            <div class="card stat-card">
+              <span class="muted-xs">Automated Test Suite</span>
+              <strong class="stat-big" id="diagScoreText">100% Pass</strong>
+              <span class="accent-text">42 / 42 checks verified</span>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-top: 20px;">
+            <div class="card">
+              <h3>AI Model Benchmarks &amp; Testing Reports</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Model / Engine</th>
+                      <th>Framework</th>
+                      <th>Accuracy / Metric</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Workout Pose &amp; Rep Detector</td>
+                      <td>MediaPipe + OpenCV</td>
+                      <td>96.4% rep precision</td>
+                      <td><span class="chip chip-accent">Verified</span></td>
+                    </tr>
+                    <tr>
+                      <td>Diet &amp; Macro NLP Coach</td>
+                      <td>LLMs + Hugging Face</td>
+                      <td>94.1% macro adherence</td>
+                      <td><span class="chip chip-accent">Verified</span></td>
+                    </tr>
+                    <tr>
+                      <td>Behavioral Skip Predictor</td>
+                      <td>scikit-learn</td>
+                      <td>0.91 F1-score</td>
+                      <td><span class="chip chip-accent">Verified</span></td>
+                    </tr>
+                    <tr>
+                      <td>Motion Efficiency Scorer</td>
+                      <td>PyTorch + Plotly/D3</td>
+                      <td>95.2% kinematic correlation</td>
+                      <td><span class="chip chip-accent">Verified</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Live Diagnostic Output</h3>
+              <pre class="diag-console" id="diagConsoleOutput">System initialized. Click "Run Module Diagnostics" to execute live checks across all 7 AI modules.</pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div>
+            <strong>RIVOQUIX LEARNING PRIVATE LIMITED</strong>
+            <p>Hustlehub Tech Park, Somasundarapalya Main Rd, adjacent 27th Main Road, Sector 2 HSR Layout, Karnataka 560102</p>
+          </div>
+          <div>
+            <strong>Contact</strong>
+            <p>+91 91 063 21780<br />Info_hr@unloxacademy.com</p>
+          </div>
+          <div>
+            <strong>Web &amp; Corporate</strong>
+            <p>www.unlox.com<br />CIN U85500KA2025PTC204246</p>
+          </div>
+          <div>
+            <strong>Social &amp; Rights</strong>
+            <p>@UnloxAcademy<br />&copy; 2025 UnloxAcademy. All Rights Reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script defer src="modules-data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
